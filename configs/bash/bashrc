@@ -45,3 +45,5 @@ alias lt='eza --tree --level=2 --icons=always'
 
 # EZA - cores individuais das pastas
 export EZA_COLORS="di=38;2;251;146;60:*arquivos_jenna=38;2;56;189;248:*backup-astronaut-lofi=38;2;244;114;182:*backup-sddm-rainy-night=38;2;192;132;252:*Downloads=38;2;251;191;36:*IdeaProjects=38;2;45;212;191:*Imagens=38;2;163;230;53:*Jenna_Recuperacao=38;2;251;146;60:*Área de trabalho=38;2;129;140;248"
+export PATH="$HOME/.local/bin:$PATH"
+alias code='flatpak run com.visualstudio.code'

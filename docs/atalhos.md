@@ -15,6 +15,28 @@ configs/hypr/hyprland.lua
 
 Outros atalhos devem ser consultados diretamente no arquivo `hyprland.lua`, que é a referência versionada.
 
+## Navegação entre workspaces
+
+| Atalho | Ação |
+|---|---|
+| Super + ← | Workspace anterior |
+| Super + → | Próximo workspace |
+| Super + 1–9 | Selecionar workspace |
+| Super + Shift + 1–9 | Mover janela |
+| Super + Ctrl + ← | Focar janela à esquerda |
+| Super + Ctrl + → | Focar janela à direita |
+| Super + ↑ | Focar janela acima |
+| Super + ↓ | Focar janela abaixo |
+| Super + 0 | Acessar workspace 10 |
+
+A navegação é circular e independente por monitor.
+
+## Indicadores da Waybar
+
+- Branco: workspace ativo.
+- Laranja: workspace ocupado.
+- Sem marca: workspace vazio.
+
 ## Terminal
 
 O Kitty utiliza:
@@ -51,3 +73,19 @@ configs/scripts/ls-home-colorido
 ```
 
 O comportamento e os aliases associados devem ser consultados em `configs/bash/bashrc`.
+
+
+## Quantum Ring
+
+| Tecla | Acao |
+|---|---|
+| Aumentar volume | Aumenta 5% |
+| Diminuir volume | Diminui 5% |
+| Silenciar | Alterna o audio |
+
+O indicador circular aparece no monitor ativo.
+
+## Visual Studio Code
+
+O alias `code` inicia o Visual Studio Code instalado
+via Flatpak.

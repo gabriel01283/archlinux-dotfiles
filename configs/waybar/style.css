@@ -529,3 +529,27 @@ window#waybar.solo.kitty {
 #right-icons {
     margin-right: 8px;
 }
+
+
+/* NAVEGACAO_WORKSPACES_SETAS */
+
+/* Workspace vazio */
+#workspaces button.empty label {
+    border-bottom: 3px solid transparent;
+    padding-bottom: 1px;
+}
+
+/* Workspace ocupado */
+#workspaces button:not(.empty):not(.active):not(.focused) label {
+    border-bottom: 3px solid #FF8C00;
+    border-radius: 2px;
+    padding-bottom: 1px;
+}
+
+/* Workspace ativo */
+#workspaces button.active label,
+#workspaces button.focused label {
+    border-bottom: 3px solid #FFFFFF;
+    border-radius: 2px;
+    padding-bottom: 1px;
+}

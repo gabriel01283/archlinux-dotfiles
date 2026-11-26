@@ -80,6 +80,7 @@ A proposta é combinar:
 archlinux-dotfiles/
 ├── README.md
 ├── .gitignore
+├── install.sh
 ├── docs/
 │   ├── instalacao.md
 │   ├── atalhos.md
@@ -92,6 +93,7 @@ archlinux-dotfiles/
 │   ├── hypr/
 │   │   └── astronaut-preview/
 │   ├── kitty/
+│   ├── quantum-ring/
 │   ├── rofi/
 │   ├── scripts/
 │   ├── sddm/
@@ -142,13 +144,61 @@ A inicialização é integrada ao Hyprland por meio do arquivo `configs/hypr/hyp
 | `configs/waybar/scripts/iniciar.sh` | Inicia a Waybar respeitando o último estado |
 | `configs/waybar/scripts/visibilidade.sh` | Alterna a visibilidade e salva a preferência |
 
+## 🖥️ Gerenciamento de workspaces
+
+- Workspaces independentes para cada monitor.
+- Notebook: workspaces 1–9.
+- Monitor externo: workspaces 11–19.
+- Navegação circular pelas setas, incluindo workspaces vazios.
+- Seleção direta com Super + número.
+
+### Indicadores da Waybar
+
+| Estado | Indicador |
+|---|---|
+| Ativo | Linha branca |
+| Ocupado | Linha laranja (#FF8C00) |
+| Vazio | Sem indicador |
+
+As cores individuais dos números são preservadas.
+A sinalização é atualizada automaticamente.
+
+A navegação utiliza o script
+`configs/hypr/scripts/workspace-setas.py`.
+
+## 🎬 Compatibilidade com tela cheia
+
+O HDR automático do Hyprland foi desabilitado
+(`render.cm_auto_hdr = 0`) para corrigir o aviso de
+10 bits e o atraso ao entrar em tela cheia no YouTube.
+
+A resolução e a frequência dos monitores são preservadas.
+
+## 🔊 Quantum Ring
+
+Controle visual de volume personalizado com GTK4,
+Python e Layer Shell, integrado ao Hyprland.
+
+- Indicador circular com tema roxo neon.
+- Exibicao no monitor atualmente em foco.
+- Atualizacao dinamica do volume.
+- Incrementos e reducoes de 5%.
+- Indicacao de audio silenciado.
+- Desaparecimento automatico apos 1,5 segundo.
+- Controle de instancia unica.
+
+O script e restaurado pelo instalador em
+`~/.local/share/quantum-ring/quantum_ring.py`.
+
+As dependencias estao listadas em `packages/pacman.txt`.
+
 ## ⚙️ Configurações adicionais
 
 O repositório também contém configurações de Neovim, Fastfetch, Kvantum, qt6ct, SwayOSD, keyd, portal de arquivos e serviços systemd, além das listas de pacotes em `packages/`.
 
 ## 🚀 Instalação e recuperação
 
-Este repositório contém os arquivos de configuração, mas **não é um instalador automático**.
+Este repositório inclui um instalador de configurações com simulação, backup e rollback.
 
 Consulte:
 

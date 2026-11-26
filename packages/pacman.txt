@@ -105,3 +105,8 @@ xf86-video-ati
 zenity
 zoxide
 zram-generator
+python
+python-gobject
+python-cairo
+gtk4
+gtk4-layer-shell

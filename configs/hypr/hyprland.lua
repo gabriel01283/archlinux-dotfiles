@@ -383,14 +383,14 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("CTRL + Escape", hl.dsp.exec_cmd("/home/gabriel/.config/waybar/scripts/visibilidade.sh toggle"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("bash -lc '$HOME/.config/waybar/scripts/historico.sh'"))
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + CTRL + left", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
@@ -427,9 +427,9 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
--- hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { locked = true, repeating = true })
--- hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume lower"), { locked = true, repeating = true })
--- hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"), { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("python3 ~/.local/share/quantum-ring/quantum_ring.py raise"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("python3 ~/.local/share/quantum-ring/quantum_ring.py lower"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("python3 ~/.local/share/quantum-ring/quantum_ring.py mute"), { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
@@ -502,3 +502,27 @@ hl.exec_cmd("/home/gabriel/.config/hypr/scripts/iniciar-workspaces.sh")
 hl.on("monitor.added", function()
     hl.exec_cmd("/home/gabriel/.config/hypr/scripts/iniciar-workspaces.sh")
 end)
+
+---- CORRECAO HDR AUTOMATICO ----
+
+hl.config({
+    render = {
+        cm_auto_hdr = 0,
+    },
+})
+
+
+
+---- NAVEGACAO_WORKSPACES_SETAS ----
+
+hl.bind(mainMod .. " + left",
+    hl.dsp.exec_cmd(
+        "$HOME/.config/hypr/scripts/workspace-setas.py -1"
+    )
+)
+
+hl.bind(mainMod .. " + right",
+    hl.dsp.exec_cmd(
+        "$HOME/.config/hypr/scripts/workspace-setas.py 1"
+    )
+)

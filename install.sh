@@ -8,7 +8,7 @@ import json, os, shutil, sys, tempfile, datetime
 from pathlib import Path
 root=Path(sys.argv[1]); args=sys.argv[2:]
 home=Path.home(); backups=Path(os.environ.get('XDG_STATE_HOME',str(home/'.local/state')))/'archlinux-dotfiles/backups'
-mapping={'hypr':'.config/hypr','waybar':'.config/waybar','kitty':'.config/kitty','rofi':'.config/rofi','nvim':'.config/nvim','fastfetch':'.config/fastfetch','Kvantum':'.config/Kvantum','qt6ct':'.config/qt6ct','swayosd':'.config/swayosd','xdg-desktop-portal':'.config/xdg-desktop-portal','systemd/user':'.config/systemd/user','starship/starship.toml':'.config/starship.toml','bash/bashrc':'.bashrc','bash/emoji-ls.sh':'.config/bash/emoji-ls.sh','scripts/ls-home-colorido':'.local/bin/ls-home-colorido'}
+mapping={'hypr':'.config/hypr','waybar':'.config/waybar','kitty':'.config/kitty','rofi':'.config/rofi','nvim':'.config/nvim','fastfetch':'.config/fastfetch','Kvantum':'.config/Kvantum','qt6ct':'.config/qt6ct','swayosd':'.config/swayosd','xdg-desktop-portal':'.config/xdg-desktop-portal','systemd/user':'.config/systemd/user','starship/starship.toml':'.config/starship.toml','bash/bashrc':'.bashrc','bash/emoji-ls.sh':'.config/bash/emoji-ls.sh','scripts/ls-home-colorido':'.local/bin/ls-home-colorido', 'quantum-ring':'.local/share/quantum-ring'}
 def die(msg): raise SystemExit('ERRO: '+msg)
 def check_path(p):
     if not p.is_relative_to(home): die('Destino fora de HOME: '+str(p))
